@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Olbios Markets Technologies – Christmas Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07061a;
+  --bg2:#0c0a26;
+  --card:#12103a;
+  --line:rgba(255,255,255,.08);
+  --text:#ffffff;
+  --muted:#a7a6c4;
+  --cyan:#22d3ee;
+  --blue:#3b82f6;
+  --purple:#8b5cf6;
+  --violet:#a855f7;
+  --magenta:#d946ef;
+  --grad:linear-gradient(90deg,#22d3ee 0%,#6366f1 50%,#d946ef 100%);
+  --grad-btn:linear-gradient(90deg,#22d3ee 0%,#a855f7 60%,#d946ef 100%);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Lexend',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.container{max-width:1240px;margin:0 auto;padding:0 32px}
+.grad-text{background:linear-gradient(90deg,#a855f7,#d946ef);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cyan{color:var(--cyan)}
+.eyebrow{font-size:10px;letter-spacing:.35em;font-weight:600;color:var(--cyan);text-transform:uppercase}
+
+/* ============ HEADER ============ */
+header{position:sticky;top:0;z-index:50;background:rgba(10,8,30,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:104px}
+.logo{display:flex;flex-direction:column;align-items:center;gap:4px;position:relative}
+.logo-mark{width:44px;height:44px;position:relative}
+.logo-text{font-size:11px;font-weight:700;letter-spacing:.02em}
+.logo-sub{font-size:5px;letter-spacing:.5em;color:var(--muted);margin-top:-4px}
+.menu{display:flex;gap:22px;font-size:12.5px;color:#d9d8ef;align-items:center}
+.menu a:hover{color:var(--cyan)}
+.lang{display:flex;align-items:center;gap:22px;font-size:12px;color:#c9c8e0}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;font-weight:600;font-size:12px;padding:12px 24px;border:0;cursor:pointer;color:#fff;transition:transform .2s, box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-grad{background:var(--grad-btn);box-shadow:0 8px 24px -8px rgba(217,70,239,.6)}
+.btn-login{background:linear-gradient(90deg,#22d3ee,#a855f7);padding:10px 26px}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.35)}
+.btn-link{background:none;padding:0;font-weight:500;color:#d9d8ef}
+
+/* ============ HERO ============ */
+.hero{position:relative;padding:60px 0 70px;background:
+  radial-gradient(700px 400px at 70% 30%,rgba(139,92,246,.18),transparent 70%),
+  radial-gradient(600px 300px at 10% 90%,rgba(217,70,239,.12),transparent 70%),
+  linear-gradient(180deg,#0b0828 0%,#120a33 100%);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:2px;background:linear-gradient(90deg,transparent,rgba(217,70,239,.6),transparent)}
+.hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.hero h1{font-size:68px;white-space:nowrap;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+.hero h1 .c{color:var(--cyan)}
+.hero h1 .m{color:var(--magenta)}
+.hero-actions{display:flex;align-items:center;gap:22px;margin-top:30px}
+.stats{display:flex;margin-top:80px;border-top:1px solid var(--line);padding-top:30px;max-width:620px}
+.stat{padding:0 26px;border-left:1px solid var(--line)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat b{font-size:22px;font-weight:600;color:var(--cyan);display:block}
+.stat:nth-child(2) b{color:#60a5fa}
+.stat:nth-child(3) b{color:#818cf8}
+.stat:nth-child(4) b{color:#a5b4fc}
+.stat span{font-size:11px;color:var(--muted);line-height:1.6;display:block;margin-top:6px}
+
+.plan-card{position:relative;border-radius:22px;padding:34px 40px 34px 50px;height:330px;
+  background:linear-gradient(160deg,rgba(30,40,70,.9),rgba(10,12,30,.95));
+  box-shadow:0 0 0 2px rgba(217,70,239,.5),0 0 60px rgba(217,70,239,.35),inset 0 0 80px rgba(34,211,238,.08);
+  overflow:hidden;transform:perspective(900px) rotateY(-4deg)}
+.plan-card::before{content:"";position:absolute;inset:18px;border:1px solid rgba(255,255,255,.15);border-radius:10px;clip-path:polygon(0 0,40% 0,40% 2px,2px 2px,2px 40%,0 40%,0 60%,2px 60%,2px calc(100% - 2px),40% calc(100% - 2px),40% 100%,60% 100%,60% calc(100% - 2px),calc(100% - 2px) calc(100% - 2px),calc(100% - 2px) 60%,100% 60%,100% 40%,calc(100% - 2px) 40%,calc(100% - 2px) 2px,60% 2px,60% 0,100% 0,100% 100%,0 100%)}
+.plan-card .pc-logo{position:absolute;top:20px;left:12px;font-size:9px;font-weight:700;display:flex;flex-direction:column;gap:4px}
+.plan-card h3{font-size:30px;font-weight:600;text-align:center;margin:16px 0 22px 60px}
+.plan-row{display:flex;align-items:center;gap:14px;font-size:19px;margin:12px 0 12px 70px}
+.plan-row .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);font-size:12px}
+.plan-row .tg{margin-left:auto;color:var(--cyan);font-size:24px}
+.plan-ghost{position:absolute;bottom:-6px;left:50%;transform:translateX(-50%) scaleY(-1);opacity:.15;font-size:22px;font-weight:600}
+
+/* ============ ABOUT ============ */
+.about{padding:110px 0 120px;background:var(--bg)}
+.about-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:60px}
+.about h2{font-size:44px;font-weight:600;margin-top:14px}
+.about p{font-size:14px;color:#b9b8d2;line-height:1.75;margin-bottom:18px}
+.chips{display:flex;gap:10px;margin-top:10px}
+.chip{display:flex;align-items:center;gap:10px;padding:12px 16px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-weight:600;background:rgba(255,255,255,.02)}
+.chip i{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.07);display:grid;place-items:center;font-style:normal;font-size:11px}
+
+/* ============ OFFER ============ */
+.section{padding:20px 0 90px;text-align:center}
+.offer{background:linear-gradient(180deg,#0e0c30 0%,#0a0822 100%);padding-top:40px}
+.section h2{font-size:44px;font-weight:600;line-height:1.25;margin:22px auto 60px;max-width:640px}
+.cards2{display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left}
+.card{position:relative;border-radius:14px;padding:40px 30px;background:linear-gradient(160deg,#1a1648 0%,#0f0d30 60%,#0b0a24 100%);border:1px solid rgba(255,255,255,.06)}
+.card::after{content:"";position:absolute;top:0;right:0;width:160px;height:120px;border-radius:0 14px 0 0;background:radial-gradient(circle at 100% 0,rgba(217,70,239,.35),transparent 70%);pointer-events:none}
+.card h3{font-size:22px;font-weight:600;margin-bottom:22px}
+.card p{font-size:14px;line-height:1.75;color:#a9a8c6}
+.card .more{display:inline-block;margin-top:20px;color:var(--cyan);font-size:12px;font-weight:600}
+
+/* ============ WHY ============ */
+.why{background:#0a0822;padding-top:40px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;text-align:left}
+.cards3 .card{padding:28px 22px 26px}
+.cards3 .card .ico{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);display:grid;place-items:center;margin-bottom:16px}
+.cards3 .card h3{font-size:20px;margin-bottom:8px}
+.cards3 .card p{font-size:13.5px;line-height:1.55}
+
+/* ============ PLANS ============ */
+.plans{background:#0a0822;padding-top:60px;padding-bottom:70px}
+.plans h2{margin-bottom:28px}
+.pills{display:flex;gap:10px;justify-content:center}
+.pill{background:var(--grad-btn);padding:11px 22px;font-size:12px}
+.pill:nth-child(1){background:linear-gradient(90deg,#22d3ee,#6366f1)}
+.pill:nth-child(2){background:linear-gradient(90deg,#6366f1,#d946ef)}
+.pill:nth-child(3){background:linear-gradient(90deg,#22d3ee,#a855f7)}
+
+/* ============ CTA ============ */
+.cta-wrap{background:#0a0822;padding:30px 0 80px}
+.cta{position:relative;border-radius:16px;padding:44px 20px 40px;text-align:center;background:linear-gradient(90deg,#22c4e6 0%,#6366f1 45%,#c13bf0 80%,#e040fb 100%);box-shadow:0 30px 80px -30px rgba(217,70,239,.6)}
+.cta h2{font-size:48px;font-weight:600;margin-bottom:26px}
+.cta .row{display:flex;gap:14px;justify-content:center}
+.cta .btn-grad{background:linear-gradient(90deg,#22d3ee,#8b5cf6)}
+.cta .btn-ghost{border-color:rgba(255,255,255,.7)}
+
+/* ============ NEWS ============ */
+.news{background:#0a0822;padding:20px 0 70px;text-align:center}
+.badge{display:inline-block;font-size:9px;letter-spacing:.2em;font-weight:700;color:#34d399;border:1px solid #34d399;padding:4px 12px;border-radius:999px}
+.news h2{margin:18px 0 40px;font-size:44px}
+.news-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:left;max-width:1150px;margin:0 auto}
+.ncard{position:relative;border-radius:8px;background:#1c1a4d;border:1px solid rgba(255,255,255,.06);overflow:hidden}
+.nimg{height:112px;display:grid;place-items:center;font-size:30px;font-weight:700;color:rgba(255,255,255,.3);background:#262363}
+.nimg.photo1{background:linear-gradient(135deg,#d8dbe0 0%,#9aa2ab 40%,#3c4148 100%)}
+.nimg.photo2{background:linear-gradient(135deg,#3a3f4a 0%,#7b8392 35%,#1f232b 65%,#a9b0bb 100%)}
+.nbody{padding:16px}
+.nmeta{display:flex;justify-content:space-between;font-size:8.5px;color:#8f8eb0}
+.nmeta b{color:var(--cyan);font-weight:700;letter-spacing:.03em}
+.ncard h4{font-size:20px;font-weight:600;line-height:1.35;margin:14px 0 12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard p{font-size:12px;color:#a9a8c6;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ncard .rm{display:block;margin-top:14px;font-size:10px;color:var(--magenta);font-weight:600}
+.dots{display:flex;gap:4px;justify-content:center;margin-top:20px;align-items:center}
+.dots span{width:4px;height:4px;border-radius:50%;background:#6b6a8f}
+.dots span.on{width:14px;border-radius:4px;background:#8b5cf6}
+.bar{width:110px;height:3px;margin:8px auto 0;background:linear-gradient(90deg,#8b5cf6 60%,#2a2860 60%);border-radius:2px}
+
+/* ============ FOOTER ============ */
+footer{position:relative;background:#09081f;border-top:1px solid var(--line);padding:50px 0 40px;font-size:10px;color:#aeadc8;line-height:1.55;text-align:center}
+.f-top{display:flex;justify-content:space-between;align-items:flex-start;text-align:left;margin-bottom:46px}
+.f-top h5{font-size:12px;font-weight:700;color:#fff;margin-bottom:10px}
+.pay{display:flex;gap:10px;align-items:center}
+.pay span{height:26px;min-width:44px;padding:0 8px;border-radius:5px;display:grid;place-items:center;font-size:10px;font-weight:700;background:#1b1a3a;color:#fff}
+.social{display:flex;gap:16px;font-size:16px;color:#fff}
+.social svg{width:18px;height:18px;fill:#fff}
+footer p{margin-bottom:14px}
+.legal-links{color:#fff;font-weight:600}
+.legal-links a.g{color:#22c55e}
+.chat-fab{position:fixed;right:22px;bottom:22px;width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.4);z-index:60}
+
+/* =========================================================
+   🎄 CHRISTMAS EFFECTS (overlay only – layout untouched)
+   ========================================================= */
+
+/* 1. Snowfall canvas */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:9998}
+
+/* 2. String lights hanging from header */
+.xmas-lights{position:absolute;left:0;right:0;bottom:-22px;height:30px;pointer-events:none;z-index:2;overflow:visible}
+.xmas-lights svg.wire{position:absolute;inset:0;width:100%;height:14px}
+.xmas-lights .bulbs{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-around}
+.bulb{position:relative;width:9px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:5px;animation:twinkle 1.6s infinite ease-in-out}
+.bulb::before{content:"";position:absolute;top:-4px;left:2px;width:5px;height:5px;background:#3d3a66;border-radius:1px}
+.bulb:nth-child(odd){margin-top:9px}
+.bulb.c1{background:#22d3ee;box-shadow:0 0 12px 3px rgba(34,211,238,.8)}
+.bulb.c2{background:#a855f7;box-shadow:0 0 12px 3px rgba(168,85,247,.8);animation-delay:.4s}
+.bulb.c3{background:#d946ef;box-shadow:0 0 12px 3px rgba(217,70,239,.8);animation-delay:.8s}
+.bulb.c4{background:#ffffff;box-shadow:0 0 12px 3px rgba(255,255,255,.7);animation-delay:1.2s}
+@keyframes twinkle{0%,100%{opacity:1;filter:brightness(1.2)}50%{opacity:.35;filter:brightness(.6);box-shadow:none}}
+
+/* 3. Santa hat on the logo */
+.santa-hat{position:absolute;top:-17px;left:50%;width:38px;transform:translateX(-30%) rotate(18deg);pointer-events:none;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+
+/* 4. Snow caps on cards, buttons & CTA */
+.snowcap{position:relative}
+.snowcap > .cap{position:absolute;left:-2px;right:-2px;top:-9px;height:16px;pointer-events:none;z-index:3}
+.snowcap > .cap svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+
+/* 5. Hanging ornaments in hero */
+.ornaments{position:absolute;top:0;right:0;left:0;height:0;pointer-events:none;z-index:1}
+.orn{position:absolute;top:0;transform-origin:top center;animation:swing 4s ease-in-out infinite}
+.orn .str{width:1px;margin:0 auto;background:linear-gradient(#ffffff55,#ffffffaa)}
+.orn .ball{width:var(--s);height:var(--s);border-radius:50%;margin:0 auto;position:relative;box-shadow:0 0 25px var(--g),inset -6px -8px 14px rgba(0,0,0,.35),inset 6px 6px 10px rgba(255,255,255,.35)}
+.orn .ball::before{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:10px;height:7px;background:linear-gradient(#e6e6f5,#8d8bb0);border-radius:2px}
+.orn .ball::after{content:"";position:absolute;top:22%;left:22%;width:24%;height:16%;border-radius:50%;background:rgba(255,255,255,.7);filter:blur(1px)}
+@keyframes swing{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-6deg)}}
+
+/* 6. Twinkling sparkles */
+.sparkle{position:absolute;width:14px;height:14px;pointer-events:none;animation:spark 2.6s infinite ease-in-out}
+.sparkle::before,.sparkle::after{content:"";position:absolute;left:50%;top:50%;background:#fff;border-radius:2px;transform:translate(-50%,-50%)}
+.sparkle::before{width:2px;height:100%}
+.sparkle::after{width:100%;height:2px}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+
+/* 7. Snow drift on footer top */
+.snow-drift{position:absolute;left:0;right:0;top:-26px;height:30px;pointer-events:none}
+.snow-drift svg{width:100%;height:100%;display:block}
+
+/* 8. Festive glow on gradient buttons */
+.btn-grad,.btn-login,.pill{position:relative;overflow:hidden}
+.btn-grad::after,.btn-login::after,.pill::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:shine 3.5s infinite}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+
+/* 9. Candy-cane gradient underline on section headings */
+.xmas-underline{display:block;width:90px;height:4px;margin:14px auto 0;border-radius:4px;background:repeating-linear-gradient(-45deg,#22d3ee 0 8px,#fff 8px 12px,#d946ef 12px 20px,#fff 20px 24px);background-size:200% 100%;animation:cane 3s linear infinite}
+@keyframes cane{to{background-position:-68px 0}}
+
+/* 10. Christmas tree in CTA corners */
+.cta-tree{position:absolute;bottom:0;width:70px;pointer-events:none;opacity:.9}
+.cta-tree.l{left:30px}
+.cta-tree.r{right:30px;transform:scaleX(-1)}
+
+/* Snow toggle */
+.snow-toggle{position:fixed;left:20px;bottom:22px;z-index:9999;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(18,16,58,.85);backdrop-filter:blur(8px);color:#fff;font:600 12px 'Lexend',sans-serif;cursor:pointer}
+.snow-toggle:hover{border-color:var(--cyan)}
+
+@media (prefers-reduced-motion:reduce){
+  .bulb,.orn,.sparkle,.xmas-underline,.btn-grad::after,.btn-login::after,.pill::after{animation:none}
+}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1100px){
+  .menu{display:none}
+  .hero-grid,.about-grid,.cards2{grid-template-columns:1fr}
+  .cards3{grid-template-columns:1fr 1fr}
+  .news-grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:56px}
+}
+@media (max-width:640px){
+  .cards3,.news-grid{grid-template-columns:1fr}
+  .hero h1{font-size:42px;white-space:normal}
+  .stats{flex-wrap:wrap;gap:16px}
+  .section h2,.about h2,.news h2{font-size:32px}
+  .cta h2{font-size:30px}
+  .plan-card{padding:28px 20px}
+  .plan-row{margin-left:10px;font-size:15px}
+  .plan-card h3{margin-left:0}
+  .f-top{flex-direction:column;gap:24px}
+  .cta-tree{display:none}
+}
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <div class="logo-mark">
+        <svg viewBox="0 0 48 48" width="44" height="44">
+          <defs>
+            <linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#6366f1"/></linearGradient>
+            <linearGradient id="lg2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+            <linearGradient id="lg3" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+          </defs>
+          <path d="M24 6c8 0 14 5 15 12-6-5-15-5-20 1-3 4-3 9 0 12C10 29 6 22 9 15c3-6 9-9 15-9z" fill="url(#lg2)"/>
+          <path d="M40 22c2 9-3 17-11 19 4-5 4-12-1-16-3-3-8-3-11-1 4-6 11-8 17-6 3 1 5 2 6 4z" fill="url(#lg1)"/>
+          <path d="M10 30c4 7 12 11 20 9-6-1-11-5-12-11 0-3 1-5 3-7-6 1-10 5-11 9z" fill="url(#lg3)" opacity=".9"/>
+        </svg>
+        <!-- 🎅 Santa hat in brand colours -->
+        <svg class="santa-hat" viewBox="0 0 64 52" aria-hidden="true">
+          <defs><linearGradient id="hatg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d946ef"/><stop offset="1" stop-color="#7c3aed"/></linearGradient></defs>
+          <path d="M8 40 C12 18 28 4 46 6 C54 7 58 14 56 22 C52 16 46 16 44 22 C42 28 46 36 50 40 Z" fill="url(#hatg)"/>
+          <circle cx="54" cy="24" r="6" fill="#fff"/>
+          <rect x="4" y="36" width="50" height="12" rx="6" fill="#fff"/>
+          <circle cx="12" cy="42" r="1.4" fill="#e0f7ff"/><circle cx="24" cy="40" r="1.4" fill="#e0f7ff"/><circle cx="38" cy="43" r="1.4" fill="#e0f7ff"/>
+        </svg>
+      </div>
+      <span class="logo-text">OLBIOS MARKETS</span>
+      <span class="logo-sub">TECHNOLOGIES</span>
+    </a>
+    <nav class="menu">
+      <a href="#">Home</a><a href="#">About Us</a><a href="#">Our Markets</a><a href="#">Trading Platforms</a><a href="#">Calculators</a><a href="#">Affiliates</a><a href="#">Contact Us</a><a href="#">Competitions</a>
+    </nav>
+    <div class="lang">
+      <span>Select Language &nbsp;&nbsp;⌄</span>
+      <a href="#" class="btn btn-login snowcap">Login</a>
+    </div>
+  </div>
+  <!-- 💡 String lights -->
+  <div class="xmas-lights" aria-hidden="true">
+    <svg class="wire" preserveAspectRatio="none" viewBox="0 0 1000 14"><path d="M0 2 Q 25 12 50 2 T 100 2 T 150 2 T 200 2 T 250 2 T 300 2 T 350 2 T 400 2 T 450 2 T 500 2 T 550 2 T 600 2 T 650 2 T 700 2 T 750 2 T 800 2 T 850 2 T 900 2 T 950 2 T 1000 2" fill="none" stroke="#3d3a66" stroke-width="1.5"/></svg>
+    <div class="bulbs" id="bulbs"></div>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="ornaments" aria-hidden="true">
+    <div class="orn" style="left:46%;animation-delay:-1s"><div class="str" style="height:40px"></div><div class="ball" style="--s:22px;--g:rgba(34,211,238,.6);background:radial-gradient(circle at 35% 35%,#7ff0ff,#0891b2)"></div></div>
+    <div class="orn" style="left:52%;animation-delay:-2.5s"><div class="str" style="height:70px"></div><div class="ball" style="--s:28px;--g:rgba(217,70,239,.6);background:radial-gradient(circle at 35% 35%,#f5a3ff,#a21caf)"></div></div>
+    <div class="orn" style="right:6%;animation-delay:-.5s"><div class="str" style="height:28px"></div><div class="ball" style="--s:20px;--g:rgba(168,85,247,.6);background:radial-gradient(circle at 35% 35%,#d8b4fe,#6d28d9)"></div></div>
+    <div class="orn" style="right:2%;animation-delay:-3s"><div class="str" style="height:58px"></div><div class="ball" style="--s:24px;--g:rgba(34,211,238,.6);background:radial-gradient(circle at 35% 35%,#a5f3fc,#6366f1)"></div></div>
+  </div>
+  <span class="sparkle" style="top:18%;left:40%"></span>
+  <span class="sparkle" style="top:70%;left:44%;animation-delay:1s"></span>
+  <span class="sparkle" style="top:12%;right:12%;animation-delay:.5s"></span>
+  <span class="sparkle" style="bottom:14%;right:30%;animation-delay:1.7s"></span>
+
+  <div class="container hero-grid" style="position:relative;z-index:2">
+    <div>
+      <h1>We Educate,<br><span class="c">Evaluate</span> &amp; <span class="m">Reward</span><br>Successful<br>Traders</h1>
+      <div class="hero-actions">
+        <a href="#" class="btn btn-grad snowcap">Get Started &nbsp;→</a>
+        <a href="#" class="btn btn-link">View Plans &nbsp;→</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>$110K</b><span>Max Simulated<br>Account Value</span></div>
+        <div class="stat"><b>39%</b><span>Max Profit<br>Split</span></div>
+        <div class="stat"><b>2 Days</b><span>Payouts<br>processing</span></div>
+        <div class="stat"><b>44+</b><span>Countries (subject to<br>restrictions)</span></div>
+      </div>
+    </div>
+    <div class="plan-card snowcap">
+      <div class="pc-logo"><span style="font-size:18px">◎</span>.BIOS MARKETS</div>
+      <h3>Our Plans</h3>
+      <div class="plan-row"><span class="ic">▤</span>1. Evaluations<span class="tg">◎</span></div>
+      <div class="plan-row"><span class="ic">$</span>2. Direct Instant Funding<span class="tg">◎</span></div>
+      <div class="plan-row"><span class="ic">⚙</span>3. Flex Trader<span class="tg">◎</span></div>
+      <div class="plan-ghost">3. Flex Trader</div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about">
+  <div class="container about-grid">
+    <div>
+      <div class="eyebrow">About</div>
+      <h2>About <span class="grad-text">Olbios</span></h2>
+    </div>
+    <div>
+      <p>Olbios Markets Technologies is an education and evaluation company. We provide evaluation programs along with educational information to improve the knowledge and skills of our traders.</p>
+      <p>Traders who pass the evaluation move to a simulated funded stage. There, reward payments on simulated profits are available under the programme rules. approximately 7% of challenge buyers pass the evaluation. Trading in a simulated environment differs from live market trading, and passing an evaluation or receiving rewards is not guaranteed.</p>
+      <div class="chips">
+        <div class="chip snowcap"><i>🎓</i>Educate</div>
+        <div class="chip snowcap"><i>📈</i>Evaluate</div>
+        <div class="chip snowcap"><i>💼</i>Fund</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OFFER ================= -->
+<section class="section offer">
+  <div class="container">
+    <div class="eyebrow">What we offer</div>
+    <h2>A pathway built for <span class="grad-text">serious traders</span><span class="xmas-underline"></span></h2>
+    <div class="cards2">
+      <div class="card snowcap">
+        <h3>Our Plans</h3>
+        <p>Choose from trader evaluation challenges or Direct Instant Funding programs designed to match different experience levels and trading goals. Progress through the evaluation pathway or start trading immediately in a funded simulated environment with flexible account sizes and payout opportunities.</p>
+        <a href="#" class="more">Learn more →</a>
+      </div>
+      <div class="card snowcap">
+        <h3>Trading Platforms</h3>
+        <p>Access professional simulated trading environments through Match Trader. Built for performance, flexibility, and real-time market access, our platforms give traders the tools they need to analyse, execute, and manage trades with confidence.</p>
+        <a href="#" class="more">Learn more →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHY ================= -->
+<section class="section why">
+  <div class="container">
+    <div class="eyebrow">Why Olbios</div>
+    <h2>Why traders <span class="grad-text">choose us</span><span class="xmas-underline"></span></h2>
+    <div class="cards3">
+      <div class="card snowcap"><div class="ico">↗</div><h3>Industry Expertise</h3><p>Built by traders, for traders — Experienced team</p></div>
+      <div class="card snowcap"><div class="ico">⛨</div><h3>Secure Trading Environment</h3><p>Payments by PCI-DSS certified providers - Professional trading platforms</p></div>
+      <div class="card snowcap"><div class="ico">◈</div><h3>Advanced Tools</h3><p>Pro-level charting, analytics and execution on every account size.</p></div>
+      <div class="card snowcap"><div class="ico">🎧</div><h3>Dedicated Support</h3><p>24/7 trader-first support team that actually trades.</p></div>
+      <div class="card snowcap"><div class="ico">$</div><h3>Transparent Pricing</h3><p>Simple one-time fees. No hidden costs, no surprise rules.</p></div>
+      <div class="card snowcap"><div class="ico">◍</div><h3>Global Market Access</h3><p>Forex, indices, commodities and crypto across 150+ countries.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANS ================= -->
+<section class="section plans">
+  <div class="container">
+    <div class="eyebrow">Funding plans</div>
+    <h2>Pick your <span class="grad-text">Plans</span><span class="xmas-underline"></span></h2>
+    <div class="pills">
+      <a href="#" class="btn pill snowcap">Evaluation &nbsp;→</a>
+      <a href="#" class="btn pill snowcap">Direct Funding &nbsp;→</a>
+      <a href="#" class="btn pill snowcap">Flex Trader &nbsp;→</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="cta-wrap">
+  <div class="container">
+    <div class="cta snowcap">
+      <svg class="cta-tree l" viewBox="0 0 60 80" aria-hidden="true"><polygon points="30,4 52,34 40,34 56,56 40,56 58,76 2,76 20,56 4,56 20,34 8,34" fill="rgba(255,255,255,.18)"/><circle cx="30" cy="5" r="4" fill="#fff"/><circle cx="22" cy="44" r="2.5" fill="#22d3ee"/><circle cx="38" cy="50" r="2.5" fill="#fff"/><circle cx="16" cy="66" r="2.5" fill="#fff"/><circle cx="44" cy="68" r="2.5" fill="#22d3ee"/></svg>
+      <svg class="cta-tree r" viewBox="0 0 60 80" aria-hidden="true"><polygon points="30,4 52,34 40,34 56,56 40,56 58,76 2,76 20,56 4,56 20,34 8,34" fill="rgba(255,255,255,.18)"/><circle cx="30" cy="5" r="4" fill="#fff"/><circle cx="22" cy="44" r="2.5" fill="#fff"/><circle cx="38" cy="50" r="2.5" fill="#22d3ee"/><circle cx="16" cy="66" r="2.5" fill="#22d3ee"/><circle cx="44" cy="68" r="2.5" fill="#fff"/></svg>
+      <h2>Ready to Start an Evaluation?</h2>
+      <div class="row">
+        <a href="#" class="btn btn-grad">Get Started &nbsp;→</a>
+        <a href="#" class="btn btn-ghost">Contact Us &nbsp;→</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NEWS ================= -->
+<section class="news">
+  <div class="container">
+    <span class="badge">UPDATES</span>
+    <h2>Latest <span class="grad-text">News</span><span class="xmas-underline"></span></h2>
+    <div class="news-grid">
+      <div class="ncard snowcap"><div class="nimg">B</div><div class="nbody"><div class="nmeta"><b>BLOOMBERG MARKETS</b><span>DEC 2, 2026</span></div><h4>Warren Buffett's Life Summed Up in Less Than a Minute</h4><p>Here's a look back at Warren Buffett's life, from living frugally to building an empire.</p><a href="#" class="rm">Read More →</a></div></div>
+      <div class="ncard snowcap"><div class="nimg photo1"></div><div class="nbody"><div class="nmeta"><b>MARKETWATCH</b><span>DEC 2, 2026</span></div><h4>Treasury yields and oil prices are surging: here's why</h4><p>Oil and Treasury yields are rising together again. That could mean trouble for stocks.</p><a href="#" class="rm">Read More →</a></div></div>
+      <div class="ncard snowcap"><div class="nimg photo2"></div><div class="nbody"><div class="nmeta"><b>MARKETWATCH</b><span>DEC 1, 2026</span></div><h4>Jensen Huang tells lawmakers Nvidia chips are not being diverted</h4><p>In a closed-door House interview, Nvidia CEO Jensen Huang addressed lawmakers' concerns.</p><a href="#" class="rm">Read More →</a></div></div>
+      <div class="ncard snowcap"><div class="nimg">S</div><div class="nbody"><div class="nmeta"><b>SEEKING ALPHA</b><span>DEC 1, 2026</span></div><h4>Lockheed Martin eyes decade-long F-35 deal</h4><p>&nbsp;</p><a href="#" class="rm">Read More →</a></div></div>
+    </div>
+    <div class="dots"><span></span><span class="on"></span><span></span></div>
+    <div class="bar"></div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="snow-drift" aria-hidden="true">
+    <svg preserveAspectRatio="none" viewBox="0 0 1200 30"><path d="M0 30 L0 18 Q 40 6 90 16 T 190 12 T 300 18 T 420 10 T 540 17 T 660 9 T 780 16 T 900 11 T 1020 18 T 1120 10 T 1200 16 L1200 30 Z" fill="#f4f6ff"/><path d="M0 30 L0 22 Q 60 14 130 22 T 260 20 T 400 24 T 560 18 T 720 23 T 880 19 T 1040 24 T 1200 20 L1200 30 Z" fill="#dfe3ff"/></svg>
+  </div>
+  <div class="container">
+    <div class="f-top">
+      <div>
+        <h5>WE ACCEPT</h5>
+        <div class="pay">
+          <span style="background:#1a1f71;font-style:italic">VISA</span>
+          <span style="background:transparent"><svg width="34" height="22" viewBox="0 0 34 22"><circle cx="12" cy="11" r="9" fill="#eb001b"/><circle cx="22" cy="11" r="9" fill="#f79e1b" opacity=".9"/></svg></span>
+          <span style="background:transparent;font-size:14px">🟣🟠🟢</span>
+          <span> Pay</span>
+          <span>G Pay</span>
+        </div>
+      </div>
+      <div>
+        <h5>SOCIAL MEDIA</h5>
+        <div class="social">
+          <svg viewBox="0 0 24 24"><path d="M4 9h3v11H4zM5.5 4a1.8 1.8 0 110 3.6 1.8 1.8 0 010-3.6zM10 9h3v1.6c.5-.9 1.7-1.8 3.4-1.8 3.4 0 4 2.2 4 5.1V20h-3v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V20h-3z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M16 3c.3 2.2 1.7 3.6 4 3.8v3c-1.5 0-2.8-.4-4-1.2V15a6 6 0 11-6-6v3a3 3 0 103 3V3z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M14 8V6c0-1 .4-1.5 1.6-1.5H17V1.6C16.6 1.5 15.5 1.4 14.3 1.4 11.7 1.4 10 3 10 5.8V8H7v3.4h3V22h4V11.4h3l.5-3.4z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zm0 8.2a3.2 3.2 0 110-6.4 3.2 3.2 0 010 6.4zM17.3 5.5a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4zM12 2.5c-2.6 0-2.9 0-3.9.1C4.6 2.7 2.7 4.6 2.6 8.1 2.5 9.1 2.5 9.4 2.5 12s0 2.9.1 3.9c.1 3.5 2 5.4 5.5 5.5 1 .1 1.3.1 3.9.1s2.9 0 3.9-.1c3.5-.1 5.4-2 5.5-5.5.1-1 .1-1.3.1-3.9s0-2.9-.1-3.9c-.1-3.5-2-5.4-5.5-5.5-1-.1-1.3-.1-3.9-.1z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M22 7.5c-.2-1.6-1-2.6-2.6-2.8C17 4.4 12 4.4 12 4.4s-5 0-7.4.3C3 4.9 2.2 5.9 2 7.5 1.8 9 1.8 12 1.8 12s0 3 .2 4.5c.2 1.6 1 2.6 2.6 2.8 2.4.3 7.4.3 7.4.3s5 0 7.4-.3c1.6-.2 2.4-1.2 2.6-2.8.2-1.5.2-4.5.2-4.5s0-3-.2-4.5zM10 15.2V8.8l5.4 3.2z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <p>Olbios Markets Technologies Ltd-10 Manoel Street, Castries, Saint Lucia. Related Entities (Service HUB, Administration, Marketing) Dansiva International LLC-FZ, Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba Dubai, UAE. Olbios Management Limited, Suite 1404, Tung Wai Commercial Building, 109-111 Gloucester Road, Wan Chai, Hong Kong, co registration 81620061 (Risk and Compliance Administration).</p>
+    <p>Trading Platforms for simulated trading are provided by Olbios Markets Technologies Ltd.</p>
+    <p>Olbios Markets Technologies Ltd ("Olbios Markets Technologies", "We", "Our", "Us", or "Company") operates as an education and evaluation company. Olbios Markets Technologies Ltd is registered with the St. Lucia Registry of International Business Companies under Registration No. 2026-00382, having its registered office at 10 Manoel Street, Castries, Saint Lucia. Marketing and Administration Services are provided by Dansiva International LLC-FZ, Meydan Grandstand, 6th Floor, Meydan Road, Nad Al Sheba Dubai, UAE. Olbios Markets Technologies Ltd is an educational trading simulation and evaluation company. We do not collect customer deposits, nor do we offer financial or investment advice to customers. All information provided on this website is for educational purposes only and does not serve in anyway as specific investment recommendations, trading recommendations, analysis of investment opportunities or similar general recommendations regarding the trading of financial instruments.</p>
+    <p>Eligibility: All our products are aimed at adults aged 18 years and older.</p>
+    <p>Risk Warning: All information presented on this website is intended exclusively for educational purposes related to trading in financial markets and should not be interpreted as specific investment advice, business guidance, investment analysis, or any other form of general recommendation regarding the trading of financial instruments. Olbios Markets Technologies Ltd solely provides simulated trading environments and educational resources for traders. The information on this website is not targeted at individuals residing in any jurisdiction where such distribution or use would be contrary to local laws or regulations. There is no live capital being traded. All accounts provided to customers are demo accounts in a virtual environment with virtual money. Challenge fees purchase access to the simulation &amp; assessment. Payouts are subject to approval by Olbios Markets Technologies Ltd after validation of your trading data. Olbios Markets Technologies Ltd does not operate as a broker and does not provide brokerage or financial services. The technical infrastructure supporting the Olbios Markets Technologies Ltd platforms and market data are supplied through third-party technology providers.</p>
+    <p>Disclaimer: In compliance with global regulatory standards and our internal risk management policies, Olbios Markets Technologies Ltd does not onboard clients from various sanctioned countries. For any enquiries, please contact support@olbiosmarketstechnologies.com.</p>
+    <p class="legal-links"><a href="#">Risk Disclosure</a> | <a href="#">Privacy Policy</a> | <a href="#">Cookie Policy</a> | <a href="#">Compliance &amp; Policies</a> | <a href="#" class="g">FAQ (Help Center)</a></p>
+    <p style="margin-top:20px">Copyright Olbios Markets Technologies. <b style="color:#fff">Compliance &amp; Policies.</b></p>
+  </div>
+</footer>
+
+<a href="#" class="chat-fab" aria-label="Chat">
+  <svg width="26" height="26" viewBox="0 0 48 48"><path d="M24 6c8 0 14 5 15 12-6-5-15-5-20 1-3 4-3 9 0 12C10 29 6 22 9 15c3-6 9-9 15-9z" fill="#d946ef"/><path d="M40 22c2 9-3 17-11 19 4-5 4-12-1-16-3-3-8-3-11-1 4-6 11-8 17-6 3 1 5 2 6 4z" fill="#22d3ee"/></svg>
+</a>
+
+<button class="snow-toggle" id="snowToggle" type="button">❄ <span>Snow: On</span></button>
+
+<script>
+/* ---------- String-light bulbs ---------- */
+(function(){
+  const wrap=document.getElementById('bulbs');
+  const n=Math.max(16,Math.floor(window.innerWidth/42));
+  for(let i=0;i<n;i++){
+    const b=document.createElement('span');
+    b.className='bulb c'+((i%4)+1);
+    b.style.animationDelay=(Math.random()*1.6).toFixed(2)+'s';
+    wrap.appendChild(b);
+  }
+})();
+
+/* ---------- Snow caps on elements ---------- */
+(function(){
+  const capSVG=(seed)=>{
+    // irregular snow edge
+    let d='M0 10 ';
+    const pts=10;
+    for(let i=0;i<=pts;i++){
+      const x=(i/pts)*100;
+      const y=3+((Math.sin(i*1.7+seed)+1)*2.6);
+      d+=`Q ${x-5} ${y-2} ${x} ${y} `;
+    }
+    d+='L100 10 L100 16 Q 95 12 90 15 Q 80 11 70 15 Q 60 12 50 16 Q 40 12 30 15 Q 20 11 10 15 Q 5 12 0 16 Z';
+    return `<svg viewBox="0 0 100 16" preserveAspectRatio="none"><path d="${d}" fill="#ffffff"/><path d="M0 12 Q 25 9 50 12 T 100 12" stroke="#dbe4ff" stroke-width="1" fill="none" opacity=".7"/></svg>`;
+  };
+  document.querySelectorAll('.snowcap').forEach((el,i)=>{
+    const c=document.createElement('span');
+    c.className='cap';c.setAttribute('aria-hidden','true');
+    c.innerHTML=capSVG(i*1.3);
+    el.prepend(c);
+  });
+})();
+
+/* ---------- Snowfall (brand-tinted) ---------- */
+(function(){
+  const cv=document.getElementById('snow'),ctx=cv.getContext('2d');
+  const colors=['255,255,255','255,255,255','255,255,255','165,243,252','233,180,255','196,181,253'];
+  let W,H,flakes=[],on=true,raf;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=cv.width=innerWidth;H=cv.height=innerHeight}
+  function make(init){
+    const r=Math.random()*2.6+0.8;
+    return{x:Math.random()*W,y:init?Math.random()*H:-10,r,
+      vy:r*0.35+0.3,vx:Math.random()*0.6-0.3,
+      sway:Math.random()*Math.PI*2,sw:Math.random()*0.02+0.005,
+      o:Math.random()*0.5+0.45,c:colors[Math.floor(Math.random()*colors.length)],
+      star:Math.random()<0.12}
+  }
+  function init(){size();const n=Math.min(180,Math.floor(W*H/9000));flakes=Array.from({length:n},()=>make(true))}
+  function drawStar(f){
+    ctx.save();ctx.translate(f.x,f.y);ctx.rotate(f.sway);
+    ctx.strokeStyle=`rgba(${f.c},${f.o})`;ctx.lineWidth=1;
+    const s=f.r*2.4;
+    for(let i=0;i<3;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(-s,0);ctx.lineTo(s,0);ctx.stroke()}
+    ctx.restore();
+  }
+  function tick(){
+    ctx.clearRect(0,0,W,H);
+    for(const f of flakes){
+      f.sway+=f.sw;f.y+=f.vy;f.x+=f.vx+Math.sin(f.sway)*0.4;
+      if(f.y>H+10||f.x<-20||f.x>W+20){Object.assign(f,make(false))}
+      if(f.star){drawStar(f)}else{
+        ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);
+        ctx.fillStyle=`rgba(${f.c},${f.o})`;
+        ctx.shadowBlur=f.r*3;ctx.shadowColor=`rgba(${f.c},.8)`;
+        ctx.fill();ctx.shadowBlur=0;
+      }
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  init();addEventListener('resize',init);
+  if(!reduce)tick();else on=false;
+  const t=document.getElementById('snowToggle');
+  t.querySelector('span').textContent='Snow: '+(on?'On':'Off');
+  t.addEventListener('click',()=>{
+    on=!on;
+    if(on){tick()}else{cancelAnimationFrame(raf);ctx.clearRect(0,0,W,H)}
+    t.querySelector('span').textContent='Snow: '+(on?'On':'Off');
+  });
+})();
+</script>
+</body>
+</html>
